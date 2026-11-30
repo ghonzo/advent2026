@@ -1,16 +1,15 @@
 module github.com/ghonzo/advent2026
 
-go 1.25
+go 1.27
 
-// For generics constraints
-require golang.org/x/exp v0.0.0-20251125195548-87e1e737ad39
-
-// Easier JSON parsing for leaderboard.go
 require (
-	github.com/tidwall/gjson v1.18.0
-	github.com/tidwall/match v1.2.0 // indirect
-	github.com/tidwall/pretty v1.2.1 // indirect
+	// Easier JSON parsing for leaderboard.go
+	github.com/tidwall/gjson v1.20.7
+	// For generics constraints
+	golang.org/x/exp v0.0.0-20261128033645-f63ec7c7eed0
 )
 
-// Set
-require github.com/deckarep/golang-set/v2 v2.8.0
+require (
+	github.com/tidwall/match v1.2.0 // indirect
+	github.com/tidwall/pretty v1.3.1 // indirect
+)
