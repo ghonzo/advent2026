@@ -1,4 +1,4 @@
-module github.com/ghonzo/advent2025
+module github.com/ghonzo/advent2026
 
 go 1.25
 

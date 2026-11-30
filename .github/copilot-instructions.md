@@ -1,9 +1,9 @@
-<!-- Copilot / AI Agent instructions for the `advent2025` repo -->
+<!-- Copilot / AI Agent instructions for the `advent2026` repo -->
 
 # Quick Project Summary
-- This repository contains Advent of Code 2025 solutions in Go. Each day lives in a top-level `dayN/` folder (for example `day1/`, `day2/`, ...).
+- This repository contains Advent of Code 2026 solutions in Go. Each day lives in a top-level `dayN/` folder (for example `day1/`, `day2/`, ...).
 - Shared utilities are in the `common` package. Example helpers: `common.ReadStringsFromFile(...)` used by many tests.
-- The module path is `github.com/ghonzo/advent2025` (see `go.mod`).
+- The module path is `github.com/ghonzo/advent2026` (see `go.mod`).
 
 # What to edit
 - Day folders: each `dayN/` contains `main.go`, `main_test.go` and a `testdata/` directory with example inputs. `main.go` typically exposes `part1(entries []string) int` and `part2(entries []string) int` (or similar signatures) which tests call.
@@ -27,7 +27,7 @@
   - `if got := part1(entries); got != tt.want { t.Errorf("part1() = %v, want %v", got, tt.want) }`
 
 # What AI agents should avoid changing
-- Do not change the module path in `go.mod` (unless explicitly instructed) — many imports use `github.com/ghonzo/advent2025`.
+- Do not change the module path in `go.mod` (unless explicitly instructed) — many imports use `github.com/ghonzo/advent2026`.
 - Do not rename `testdata` directories or move example files — tests expect those relative paths.
 
 # Typical small tasks an agent can perform
@@ -38,9 +38,3 @@
 # When in doubt
 - Run `go test ./...` locally to verify changes.
 - Inspect `common/` and a day's `main.go`/`main_test.go` to learn the specific shape expected for that day.
-
-# Ask the maintainer
-- If a change requires altering the module path, testdata layout, or package boundaries, confirm with the repo owner before changing — those are global-breaking modifications.
-
----
-If you'd like, I can: run the full test suite, add a missing `part1`/`part2` implementation for a given day, or merge in any existing agent guidance you have. What should I do next?
