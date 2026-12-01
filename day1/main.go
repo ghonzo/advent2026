@@ -2,14 +2,17 @@
 package main
 
 import (
+	"cmp"
 	"fmt"
+	"maps"
+	"slices"
 
 	"github.com/ghonzo/advent2026/common"
 )
 
-// Day 1: Secret Entrance
-// Part 1 answer: 1066
-// Part 2 answer: 6223
+// Day 1: Dusty Shed
+// Part 1 answer: 64195560
+// Part 2 answer: 294123312
 func main() {
 	fmt.Println("Advent of Code 2026, Day 1")
 	entries := common.ReadStringsFromFile("input.txt")
@@ -18,52 +21,27 @@ func main() {
 }
 
 func part1(entries []string) int {
-	pos := 50
-	var count int
+	countMap := make(map[int]int)
 	for _, line := range entries {
-		delta := common.Atoi(line[1:])
-		if line[0] == 'L' {
-			delta *= -1
-		}
-		pos += delta
-		pos = common.Mod(pos, 100)
-		if pos == 0 {
-			count++
-		}
+		id := common.Atoi(line)
+		countMap[id]++
 	}
-	return count
+	keys := slices.Collect(maps.Keys(countMap))
+	slices.SortFunc(keys, func(a, b int) int {
+		return cmp.Compare(countMap[b], countMap[a])
+	})
+	return keys[0] * keys[1] * keys[2]
 }
 
 func part2(entries []string) int {
-	pos := 50
-	var count int
+	countMap := make(map[int]int)
 	for _, line := range entries {
-		delta := common.Atoi(line[1:])
-		if line[0] == 'L' {
-			delta *= -1
-		}
-		startAtZero := pos == 0
-		pos += delta
-		for pos < 0 {
-			pos += 100
-			if startAtZero {
-				// I know this is strange, maybe we need a better variable name
-				startAtZero = false
-				continue
-			}
-			if pos != 0 || delta < -100 {
-				count++
-			}
-		}
-		for pos >= 100 {
-			pos -= 100
-			if pos != 0 {
-				count++
-			}
-		}
-		if pos == 0 {
-			count++
-		}
+		id := common.Atoi(line)
+		countMap[id]++
 	}
-	return count
+	keys := slices.Collect(maps.Keys(countMap))
+	slices.SortFunc(keys, func(a, b int) int {
+		return cmp.Compare(countMap[a], countMap[b])
+	})
+	return keys[0] * keys[1] * keys[2]
 }
