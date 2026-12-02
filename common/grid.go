@@ -2,8 +2,6 @@
 package common
 
 import (
-	"bufio"
-	"io"
 	"iter"
 	"strings"
 )
@@ -94,17 +92,6 @@ func MapGridValues(grid Grid, mapFunc func(v byte) byte) {
 	for pt := range grid.AllPoints() {
 		grid.Set(pt, mapFunc(grid.Get(pt)))
 	}
-}
-
-// ReadArraysGrid parses the lines and created a Grid with the y-dimension given by the number of lines
-// and the x-dimension given by the length of the first line.
-func ReadArraysGrid(r io.Reader) *ArraysGrid {
-	var grid ArraysGrid
-	input := bufio.NewScanner(r)
-	for input.Scan() {
-		grid = append(grid, []byte(input.Text()))
-	}
-	return &grid
 }
 
 // ArraysGridFromLines parses the lines and created a Grid with the y-dimension given by the number of lines

@@ -39,6 +39,9 @@ func ReadStrings(r io.Reader) []string {
 	for input.Scan() {
 		strings = append(strings, input.Text())
 	}
+	if err := input.Err(); err != nil {
+		panic(err)
+	}
 	return strings
 }
 
