@@ -47,8 +47,8 @@ func part2(entries []string) int {
 		for topLeftY := 0; topLeftY < grid.Size().Y()-1; topLeftY++ {
 			topLeft := common.NewPoint(topLeftX, topLeftY)
 			if grid.Get(topLeft) == '#' {
-				// Now we search out from here
-				for size := 1; size < grid.Size().X()-1 && size < grid.Size().Y()-1; size++ {
+				// This size loop is sloppy ... we could cut down the search space if we cared
+				for size := 1; size < grid.Size().X() && size < grid.Size().Y(); size++ {
 					for delta := 0; delta < size; delta++ {
 						if get(grid, topLeftX+size-delta, topLeftY+delta) == '#' &&
 							get(grid, topLeftX+size-delta*2, topLeftY+size) == '#' &&
@@ -63,7 +63,8 @@ func part2(entries []string) int {
 	return squares
 }
 
-func get(grid *common.ArraysGrid, x, y int) byte {
+// Just return 0 if we are out of bounds
+func get(grid common.Grid, x, y int) byte {
 	v, _ := grid.CheckedGet(common.NewPoint(x, y))
 	return v
 }
