@@ -17,6 +17,9 @@ func Test_instructions(t *testing.T) {
 		{"example1", "rgbrgbrgbr", 3},
 		{"example2", "?rv", 2},
 		{"example3", "o??v???y", 5},
+		{"example4", "??bg?v??", 4},
+		{"example5", "??b?????", 1},
+		{"example6", "???", 1},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

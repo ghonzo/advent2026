@@ -20,54 +20,55 @@ func main() {
 
 func part1(entries []string) int {
 	sum := 0
-	for _, line := range entries {
-		sum += instructions(line)
+	for _, barcode := range entries {
+		sum += instructions(barcode)
 	}
 	return sum
 }
 
-func instructions(line string) int {
-	// Take care of easy cases first ... all "?" or all "?" and one other character
-	minSize := numUniqueCharacters(line)
-	if minSize < 2 {
+// Return the minimum length of instructions to repeat to create the given barcode
+func instructions(barcode string) int {
+	minLength := numUniqueCharacters(barcode)
+	// Take care of degenerate cases first ... all "?" or all "?" and one other character
+	if minLength < 2 {
 		return 1
 	}
-	for size := minSize; size < len(line); size++ {
-		if matches(line[:size], line) {
-			return size
+	for length := minLength; length < len(barcode); length++ {
+		if isValidPattern(barcode[:length], barcode) {
+			return length
 		}
 	}
-	return len(line)
+	return len(barcode)
 }
 
-func matches(pattern, line string) bool {
+func isValidPattern(pattern, barcode string) bool {
 	pl := len(pattern)
 	for i := range len(pattern) {
-		if !fits(i, pl, line) {
+		if !isValidInstruction(i, pl, barcode) {
 			return false
 		}
 	}
 	return true
 }
 
-var colors = []rune{'r', 'o', 'y', 'g', 'b', 'v'}
+var colors = []byte{'r', 'o', 'y', 'g', 'b', 'v'}
 
-func fits(index, size int, line string) bool {
-	r := rune(line[index])
-	if r != '?' {
-		return fitsRune(r, index, size, line)
+func isValidInstruction(index, patternLength int, barcode string) bool {
+	b := barcode[index]
+	if b != '?' {
+		return isValidInstructionChar(b, index, patternLength, barcode)
 	}
 	for _, c := range colors {
-		if fitsRune(c, index, size, line) {
+		if isValidInstructionChar(c, index, patternLength, barcode) {
 			return true
 		}
 	}
 	return false
 }
 
-func fitsRune(r rune, index, size int, line string) bool {
-	for i := index + size; i < len(line); i += size {
-		if line[i] != '?' && rune(line[i]) != r {
+func isValidInstructionChar(b byte, index, patternLength int, barcode string) bool {
+	for i := index + patternLength; i < len(barcode); i += patternLength {
+		if barcode[i] != '?' && barcode[i] != b {
 			return false
 		}
 	}
