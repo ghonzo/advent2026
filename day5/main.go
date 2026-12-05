@@ -31,14 +31,15 @@ func part1(entries []string) int {
 	answers := mapset.NewThreadUnsafeSet(0)
 	addAnswers(0, buttons, answers, 3)
 	var sum int
-	for answer := range answers.Iter() {
-		sum += answer
-	}
+	answers.Each(func(e int) bool {
+		sum += e
+		return false
+	})
 	return sum
 }
 
 func parseButton(bStr string) Button {
-	// string first and last char
+	// strip first and last char
 	s := bStr[1 : len(bStr)-1]
 	switch {
 	case s[0] == '*':
@@ -84,24 +85,24 @@ func part2(entries []string) int {
 		buttons = append(buttons, parseButton(bStr))
 	}
 	answers := mapset.NewThreadUnsafeSet[int]()
-	addAllAnswers(0, buttons, answers, mapset.NewThreadUnsafeSet[int]())
+	addAllAnswers(0, buttons, answers)
 	var sum int
-	for answer := range answers.Iter() {
-		sum += answer
-	}
+	answers.Each(func(e int) bool {
+		sum += e
+		return false
+	})
 	return sum
 }
 
-func addAllAnswers(input int, buttons []Button, answers mapset.Set[int], seen mapset.Set[int]) {
-	if seen.Contains(input) {
+func addAllAnswers(input int, buttons []Button, answers mapset.Set[int]) {
+	if answers.Contains(input) {
 		return
 	}
-	seen.Add(input)
 	answers.Add(input)
 	for _, button := range buttons {
 		answer := button(input)
 		if len(strconv.Itoa(answer)) < 5 {
-			addAllAnswers(answer, buttons, answers, seen)
+			addAllAnswers(answer, buttons, answers)
 		}
 	}
 }
