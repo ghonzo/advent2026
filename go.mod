@@ -3,6 +3,7 @@ module github.com/ghonzo/advent2026
 go 1.27
 
 require (
+	github.com/deckarep/golang-set/v3 v3.0.0
 	// Easier JSON parsing for leaderboard.go
 	github.com/tidwall/gjson v1.20.7
 	// For generics constraints
