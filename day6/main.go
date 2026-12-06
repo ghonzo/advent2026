@@ -31,27 +31,7 @@ func (l *Light) IsEdge() bool {
 }
 
 func part1(entries []string) int {
-	lightMap := make(map[int]*Light)
-	for _, line := range entries {
-		parts := strings.Split(line, "-")
-		leftId := common.Atoi(parts[0])
-		leftLight := lightMap[leftId]
-		if leftLight == nil {
-			leftLight = &Light{id: leftId, connected: mapset.NewThreadUnsafeSet[int]()}
-			lightMap[leftId] = leftLight
-		}
-		for _, rightStr := range strings.Split(parts[1], ",") {
-			rightId := common.Atoi(rightStr)
-			rightLight := lightMap[rightId]
-			leftLight.connected.Add(rightId)
-			if rightLight == nil {
-				rightLight = &Light{id: rightId, connected: mapset.NewThreadUnsafeSet[int](leftId)}
-				lightMap[rightId] = rightLight
-			} else {
-				rightLight.connected.Add(leftId)
-			}
-		}
-	}
+	lightMap := parseLightMap(entries)
 	var maxDistToEdge, maxDistToEdgeId int
 	for id, light := range lightMap {
 		distToEdge := findDistToEdge(light, lightMap)
@@ -61,6 +41,31 @@ func part1(entries []string) int {
 		}
 	}
 	return maxDistToEdgeId
+}
+
+func parseLightMap(entries []string) map[int]*Light {
+	lightMap := make(map[int]*Light)
+	for _, line := range entries {
+		parts := strings.Split(line, "-")
+		leftId := common.Atoi(parts[0])
+		leftLight := lightMap[leftId]
+		if leftLight == nil {
+			leftLight = &Light{id: leftId, connected: mapset.NewThreadUnsafeSet[int]()}
+			lightMap[leftId] = leftLight
+		}
+		for rightStr := range strings.SplitSeq(parts[1], ",") {
+			rightId := common.Atoi(rightStr)
+			rightLight := lightMap[rightId]
+			leftLight.connected.Add(rightId)
+			if rightLight == nil {
+				rightLight = &Light{id: rightId, connected: mapset.NewThreadUnsafeSet(leftId)}
+				lightMap[rightId] = rightLight
+			} else {
+				rightLight.connected.Add(leftId)
+			}
+		}
+	}
+	return lightMap
 }
 
 func findDistToEdge(light *Light, lightMap map[int]*Light) int {
@@ -91,27 +96,7 @@ type coord struct {
 }
 
 func part2(entries []string, known [3]coord, unknownId int) string {
-	lightMap := make(map[int]*Light)
-	for _, line := range entries {
-		parts := strings.Split(line, "-")
-		leftId := common.Atoi(parts[0])
-		leftLight := lightMap[leftId]
-		if leftLight == nil {
-			leftLight = &Light{id: leftId, connected: mapset.NewThreadUnsafeSet[int]()}
-			lightMap[leftId] = leftLight
-		}
-		for _, rightStr := range strings.Split(parts[1], ",") {
-			rightId := common.Atoi(rightStr)
-			rightLight := lightMap[rightId]
-			leftLight.connected.Add(rightId)
-			if rightLight == nil {
-				rightLight = &Light{id: rightId, connected: mapset.NewThreadUnsafeSet[int](leftId)}
-				lightMap[rightId] = rightLight
-			} else {
-				rightLight.connected.Add(leftId)
-			}
-		}
-	}
+	lightMap := parseLightMap(entries)
 	type corner struct {
 		light       *Light
 		knownDist   [3]int
