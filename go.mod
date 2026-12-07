@@ -9,6 +9,7 @@ require (
 	github.com/tidwall/gjson v1.20.7
 	// For generics constraints
 	golang.org/x/exp v0.0.0-20261128033645-f63ec7c7eed0
+	gonum.org/v1/gonum v0.17.0
 )
 
 require (
